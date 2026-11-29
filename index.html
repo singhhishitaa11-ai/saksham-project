@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAKSHAM | Case Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SAKSHAM</h2>
+                <span>CASE INTELLIGENCE</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-page="cases">
+                <span>▤</span> All Cases
+            </a>
+
+            <a href="#" class="nav-link" data-page="register">
+                <span>＋</span> Register Case
+            </a>
+
+            <a href="#" class="nav-link" data-page="matching">
+                <span>⌕</span> AI Matching
+                <span class="nav-badge">AI</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="districts">
+                <span>◎</span> District Network
+            </a>
+
+            <a href="#" class="nav-link" data-page="analytics">
+                <span>▥</span> Analytics
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <div class="support-icon">✦</div>
+                <h3>Need assistance?</h3>
+                <p>Access the SAKSHAM support centre.</p>
+                <button onclick="alert('Support centre coming soon')">
+                    Get Support →
+                </button>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">AD</div>
+                <div>
+                    <strong>Admin User</strong>
+                    <span>System Administrator</span>
+                </div>
+                <span class="profile-dots">•••</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / Overview</div>
+                <h2 id="page-heading">Dashboard</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    System Operational
+                </div>
+
+                <button class="notification" onclick="alert('No new notifications')">
+                    ♧
+                    <span></span>
+                </button>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section id="dashboard-page" class="page active-page">
+
+            <div class="welcome-section">
+                <div>
+                    <p class="eyebrow">SYSTEM OVERVIEW</p>
+                    <h1>Good afternoon, Admin.</h1>
+                    <p>Here's what's happening across the SAKSHAM network today.</p>
+                </div>
+
+                <button class="primary-button" onclick="showPage('register')">
+                    ＋ Register New Case
+                </button>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Cases</span>
+                        <span class="stat-icon blue">▤</span>
+                    </div>
+                    <h2 id="totalCases">248</h2>
+                    <p class="stat-note">Registered records</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active Cases</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+                    <h2 id="activeCases">86</h2>
+                    <p class="stat-note">Currently under review</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Resolved Cases</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <h2 id="resolvedCases">162</h2>
+                    <p class="stat-note">Marked as resolved</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>AI Suggestions</span>
+                        <span class="stat-icon purple">✧</span>
+                    </div>
+                    <h2 id="aiSuggestions">34</h2>
+                    <p class="stat-note">Awaiting human review</p>
+                </div>
+
+            </div>
+
+
+            <!-- CHARTS -->
+            <div class="content-grid">
+
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Case Activity</h3>
+                            <p>Illustrative monthly overview</p>
+                        </div>
+                        <span class="small-tag">2026</span>
+                    </div>
+
+                    <canvas id="caseChart"></canvas>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Case Distribution</h3>
+                            <p>Current demo records</p>
+                        </div>
+                    </div>
+
+                    <canvas id="distributionChart"></canvas>
+
+                    <div class="chart-legend">
+                        <span><i class="legend-dot blue-dot"></i> Active</span>
+                        <span><i class="legend-dot green-dot"></i> Resolved</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- RECENT CASES -->
+            <div class="panel recent-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Cases</h3>
+                        <p>Latest registered demo records</p>
+                    </div>
+
+                    <button class="text-button" onclick="showPage('cases')">
+                        View all →
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CASE ID</th>
+                                <th>PERSON</th>
+                                <th>LOCATION</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentCases">
+                            <tr>
+                                <td>SK001</td>
+                                <td>Rahul Sharma</td>
+                                <td>Raigarh</td>
+                                <td>24 Nov 2026</td>
+                                <td><span class="status active">Active</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>SK002</td>
+                                <td>Priya Verma</td>
+                                <td>Bilaspur</td>
+                                <td>25 Nov 2026</td>
+                                <td><span class="status resolved">Resolved</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>SK003</td>
+                                <td>Aman Gupta</td>
+                                <td>Korba</td>
+                                <td>27 Nov 2026</td>
+                                <td><span class="status review">Under Review</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <footer>
+                SAKSHAM © 2026 | AI-Assisted Case Coordination Platform
+                <span>Demo environment · Fictional records</span>
+            </footer>
+
+        </section>
+
+
+        <!-- OTHER PAGE PLACEHOLDERS -->
+        <section id="cases-page" class="page">
+            <div class="page-intro">
+                <h1>All Cases</h1>
+                <p>Explore and manage registered case records.</p>
+            </div>
+            <div class="panel">
+                <h3>Case Management</h3>
+                <p class="muted">Your registered cases will appear here.</p>
+            </div>
+        </section>
+
+
+        
+<section id="register-page" class="page">
+
+    <div class="page-intro">
+        <p class="eyebrow">CASE MANAGEMENT / NEW ENTRY</p>
+        <h1>Register Missing Person</h1>
+        <p>Enter the details below to create a new demo case record.</p>
+    </div>
+
+    <form id="caseForm" class="panel registration-form">
+
+        <div class="form-heading">
+            <div>
+                <h3>Personal Information</h3>
+                <p>Basic details of the missing person</p>
+            </div>
+            <span class="small-tag">NEW CASE</span>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="personName"
+                    placeholder="Enter full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Age *</label>
+                <input type="number" id="personAge"
+                    placeholder="Enter age" min="1" max="120" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gender *</label>
+                <select id="personGender" required>
+                    <option value="">Select gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                    <option>Unknown</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Last Seen Location *</label>
+                <input type="text" id="personLocation"
+                    placeholder="Enter district / city" required>
+            </div>
+
+            <div class="form-group">
+                <label>Last Seen Date *</label>
+                <input type="date" id="missingDate" required>
+            </div>
+
+            <div class="form-group">
+                <label>Case Priority</label>
+                <select id="casePriority">
+                    <option>Normal</option>
+                    <option>High</option>
+                    <option>Urgent</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-heading">
+            <div>
+                <h3>Physical Description</h3>
+                <p>Additional identifying information</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group full-width">
+                <label>Clothing / Appearance Description</label>
+                <textarea id="personDescription"
+                    placeholder="Enter a general description..."
+                    rows="4"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Photograph (Optional)</label>
+                <div class="upload-box">
+                    <input type="file" id="personPhoto"
+                        accept="image/png,image/jpeg,image/webp">
+                    <p>Choose a demo image (JPG, PNG or WEBP)</p>
+                    <div id="photoPreview"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-footer">
+            <button type="reset" class="secondary-button">
+                Clear Form
+            </button>
+
+            <button type="submit" class="primary-button">
+                Save Case →
+            </button>
+        </div>
+
+        <p id="formMessage" class="form-message"></p>
+
+    </form>
+
+</section>
+
+
+        
+<section id="matching-page" class="page">
+    <div class="page-intro">
+        <h1>AI Matching Centre</h1>
+        <p>Find possible similarities between fictional case records.</p>
+    </div>
+
+    <div class="panel ai-panel">
+        <h2>Intelligent Matching Engine</h2>
+        <p>Enter missing person details to find possible matches.</p>
+
+        <form id="aiMatchForm" class="matching-form">
+
+            <label>Age</label>
+            <input type="number" id="matchAge" min="1" max="120"
+                   placeholder="Enter age" required>
+
+            <label>Gender</label>
+            <select id="matchGender" required>
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Last Seen Location</label>
+            <input type="text" id="matchLocation"
+                   placeholder="Example: Raigarh" required>
+
+            <label>Description</label>
+            <textarea id="matchDescription"
+                      placeholder="Enter person description"
+                      required></textarea>
+
+            <button type="submit" class="primary-button">
+                Find Possible Matches
+            </button>
+        </form>
+
+        <div id="matchResults"></div>
+    </div>
+</section>
+
+
+
+        <section id="districts-page" class="page">
+            <div class="page-intro">
+                <h1>District Network</h1>
+                <p>Overview of connected district offices.</p>
+            </div>
+            <div class="panel">
+                <h3>District Network</h3>
+                <p class="muted">District management will be added soon.</p>
+            </div>
+        </section>
+
+
+        <section id="analytics-page" class="page">
+            <div class="page-intro">
+                <h1>Analytics & Reports</h1>
+                <p>Understand case activity through data.</p>
+            </div>
+            <div class="panel">
+                <h3>Analytics Centre</h3>
+                <p class="muted">More reports and visualisations will be added soon.</p>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
