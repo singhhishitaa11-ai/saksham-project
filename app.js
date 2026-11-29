@@ -423,7 +423,7 @@ if (aiMatchForm) {
         results.innerHTML = "<p>Finding possible matches...</p>";
 
         try {
-            const response = await fetch("http://127.0.0.1:5000/match", {
+            const response = await fetch("https://YOUR-RENDER-SERVICE.onrender.com/match", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
